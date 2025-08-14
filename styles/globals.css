@@ -1,0 +1,68 @@
+:root {
+  /* Light Theme Variables */
+  --background-color-light: #F0F0F0;
+  --text-color-light: #121212;
+  --primary-accent-light: #D47A00; /* Darker orange for light theme contrast */
+  --secondary-accent-light: #000000;
+  --input-bg-light: #FFFFFF;
+  --input-text-light: #333333;
+  --icon-color-light: #555555;
+  --logo-bg-light: #E6A500;
+  --logo-inner-bg-light: #F0F0F0;
+  --greeting-text-light: #444444;
+  --heading-text-light: #000000;
+
+  /* Dark Theme Variables (current colors) */
+  --background-color-dark: #1A1A1A; /* Was #121212, using index.tsx's #1A1A1A */
+  --text-color-dark: #E0E0E0;
+  --primary-accent-dark: #FF8C00;
+  --secondary-accent-dark: #FFFFFF;
+  --input-bg-dark: #2C2C2C;
+  --input-text-dark: #E0E0E0;
+  --icon-color-dark: #CCCCCC;
+  --logo-bg-dark: #E6A500;
+  --logo-inner-bg-dark: #1A1A1A;
+  --greeting-text-dark: #B0B0B0;
+  --heading-text-dark: #FFFFFF;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.light-theme {
+  background-color: var(--background-color-light);
+  color: var(--text-color-light);
+}
+
+body.dark-theme {
+  background-color: var(--background-color-dark);
+  color: var(--text-color-dark);
+}
+
+/* Breathing/illuminating effect for the small logo */
+@keyframes breathe {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 5px #ff8c00, 0 0 10px #ff8c00, 0 0 15px #ff8c00;
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px #ffaf40, 0 0 20px #ffaf40, 0 0 30px #ffaf40;
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 5px #ff8c00, 0 0 10px #ff8c00, 0 0 15px #ff8c00;
+    opacity: 0.7;
+  }
+}
